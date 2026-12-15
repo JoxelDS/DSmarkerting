@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="{{@lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{text:meta.title}}</title>
+<meta name="description" content="{{attr:meta.desc}}">
+<link rel="canonical" href="{{@canonical}}">
+<link rel="alternate" hreflang="en" href="{{@site}}/">
+<link rel="alternate" hreflang="es" href="{{@site}}/es/">
+<link rel="alternate" hreflang="x-default" href="{{@site}}/">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<link rel="preload" href="{{@root}}assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="{{@root}}favicon.ico" sizes="32x32">
+<link rel="icon" href="{{@root}}assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{@root}}assets/apple-touch-icon.png">
+<link rel="manifest" href="{{@root}}site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DS Marketing">
+<meta property="og:url" content="{{@canonical}}">
+<meta property="og:title" content="{{attr:meta.ogtitle}}">
+<meta property="og:description" content="{{attr:meta.desc}}">
+<meta property="og:image" content="{{@site}}/assets/og-{{@lang}}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{attr:meta.ogalt}}">
+<meta property="og:locale" content="{{@ogLocale}}">
+<meta property="og:locale:alternate" content="{{@ogLocaleAlt}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{attr:meta.ogtitle}}">
+<meta name="twitter:description" content="{{attr:meta.desc}}">
+<meta name="twitter:image" content="{{@site}}/assets/og-{{@lang}}.png">
+<script>document.documentElement.className='js'</script>
+<style>
+@font-face{font-family:"Inter";src:url("{{@root}}assets/inter.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter Fallback";src:local("Arial");size-adjust:107%;ascent-override:90%;descent-override:22.5%;line-gap-override:0%}
+{{@css}}
+</style>
+<script type="application/ld+json">{{@jsonld}}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-t="a11y.skip"></a>
+{{@logoSprite}}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+<symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-find" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></g></symbol>
+</defs></svg>
+
+<header class="top" id="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#top" data-ta="aria-label:brand.home"><svg class="logo" aria-hidden="true"><use href="#ds-logo"/></svg></a>
+    <nav class="top__nav" data-ta="aria-label:nav.label">
+      <a href="#plans" data-t="nav.plans"></a>
+      <a href="#how" data-t="nav.how"></a>
+      <a href="#promise" data-t="nav.promise"></a>
+      <a href="#faq" data-t="nav.faq"></a>
+    </nav>
+    <div class="top__end">
+      <a class="lang" href="{{@otherHref}}" hreflang="{{@other}}" data-lang data-ta="aria-label:lang.switch"><span data-l="en">EN</span><i aria-hidden="true">/</i><span data-l="es">ES</span></a>
+      <a class="btn btn--primary top__cta" href="#plans" data-t="cta.plans"></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Hero -->
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <h1 class="h1"><span data-t="hero.h1a"></span> <span class="h1__b" data-t="hero.h1b"></span></h1>
+      <p class="lede hero__offer" data-t="hero.offer"></p>
+      <div class="hero__cta" id="hero-cta">
+        <a class="btn btn--primary" href="#plans" data-t="cta.plans"></a>
+        <a class="btn" target="_blank" rel="noopener" data-ta="href:link.wa.hello"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-t="cta.wa"></span></a>
+      </div>
+      <p class="small hero__terms" data-t="hero.terms"></p>
+    </div>
+    <div class="hero__stage" aria-hidden="true">
+      <div class="phone">
+        <div class="phone__screen">
+          <div class="site site--barber build">
+            <div class="site__body">
+              <div class="site__bar"><span data-b style="--i:0" data-t="m.barber.name"></span><span class="site__menu"></span></div>
+              <div class="site__h"><span data-b style="--i:1" data-t="m.barber.h"></span></div>
+              <div class="site__sub"><span data-b style="--i:2" data-t="m.barber.sub"></span></div>
+              <div class="site__btn" data-b style="--i:3" data-t="m.barber.btn"></div>
+              <div class="site__list">
+                <div class="site__row" data-b style="--i:4"><b data-t="m.barber.r1"></b><i></i><span>$30</span></div>
+                <div class="site__row" data-b style="--i:5"><b data-t="m.barber.r2"></b><i></i><span>$45</span></div>
+                <div class="site__row" data-b style="--i:6"><b data-t="m.barber.r3"></b><i></i><span>$20</span></div>
+                <div class="site__row" data-b style="--i:7"><b data-t="m.barber.r4"></b><i></i><span>$35</span></div>
+              </div>
+              <div class="site__art" data-b style="--i:8"></div>
+            </div>
+            <div class="site__dock" data-b style="--i:9"><span data-t="m.call"></span><span>WhatsApp</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="clock clock--run"><span class="clock__dot"></span><span><span data-t="clock.hour"></span> <b></b></span><span class="clock__live" data-t="clock.live"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. The problem -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec__rule"></div>
+    <div class="why sec__body">
+      <div>
+        <h2 class="h2" data-t="why.h2"></h2>
+        <p class="lede sec__intro" data-t="why.p1"></p>
+        <p class="body sec__intro" data-t="why.p2"></p>
+      </div>
+      <ol class="steps3">
+        <li><h3 class="h3" data-t="why.s1"></h3><div><p class="body" data-t="why.s1p"></p><div class="frag" aria-hidden="true"><svg><use href="#i-find"/></svg><span data-t="why.s1f"></span><span class="frag__caret"></span></div></div></li>
+        <li><h3 class="h3" data-t="why.s2"></h3><div><p class="body" data-t="why.s2p"></p><div class="frag" aria-hidden="true"><svg><use href="#i-tel"/></svg><span data-t="why.s2f"></span></div></div></li>
+        <li><h3 class="h3" data-t="why.s3"></h3><div><p class="body" data-t="why.s3p"></p><div class="frag frag--solid" aria-hidden="true"><svg><use href="#i-ok"/></svg><span data-t="why.s3f"></span></div></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3. How it works -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec__rule"></div>
+    <div class="sec__body">
+      <h2 class="h2 sec__head sec__head--wide" data-t="how.h2"></h2>
+      <ol class="how">
+        <li><div class="how__t"><span data-t="how.t1"></span></div><div><h3 class="h3" data-t="how.s1"></h3><p class="body" data-t="how.s1p"></p></div></li>
+        <li><div class="how__t"><span data-t="how.t2"></span></div><div><h3 class="h3" data-t="how.s2"></h3><p class="body" data-t="how.s2p"></p></div></li>
+        <li><div class="how__t"><span data-t="how.t3"></span></div><div><h3 class="h3" data-t="how.s3"></h3><p class="body" data-t="how.s3p"></p></div></li>
+        <li><div class="how__t"><span data-t="how.t4"></span></div><div><h3 class="h3" data-t="how.s4"></h3><p class="body" data-t="how.s4p"></p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Plans -->
+<section class="sec" id="plans">
+  <div class="wrap">
+    <div class="sec__rule"></div>
+    <div class="sec__body">
+      <h2 class="h2 sec__head sec__head--wide" data-t="plans.h2"></h2>
+      <p class="lede sec__intro" data-t="plans.intro"></p>
+
+      <div class="plans" id="plan-cards">
+        <article class="plan" data-ta="aria-label:plan.a.name">
+          <h3 class="plan__name" data-t="plan.a.name"></h3>
+          <p class="plan__price"><b>$97</b><span data-t="per.mo"></span></p>
+          <p class="plan__for" data-t="plan.a.for"></p>
+          <ul class="plan__list">
+            <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="plan.a.l1"></span></li>
+            <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="plan.a.l2"></span></li>
+            <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="plan.a.l3"></span></li>
+            <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="plan.a.l4"></span></li>
+            <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="plan.a.l5"></span></li>
+          </ul>
+          <div class="plan__grow"></div>
+          <p class="plan__terms"><b data-t="plan.lock"></b><span data-t="plan.terms"></span></p>
+          <a class="btn btn--block plan__cta" href="{{@stripe97}}" rel="noopener" data-plan="97" data-t="plan.a.cta"></a>
+          <a class="plan__talk" target="_blank" rel="noopener" data-ta="href:link.wa.plan97" data-t="plan.talk"></a>
+        </article>
+
+        <article class="plan plan--top" data-ta="aria-label:plan.b.name">
+          <p class="plan__tag" data-t="plan.b.tag"></p>
+          <h3 class="plan__name" data-t="plan.b.name"></h3>
+          <p class="plan__price"><b>$149</b><span data-t="per.mo"></span></p>
+          <p class="plan__for" data-t="plan.b.for"></p>
+          <ul class="plan__list">
+            <li class="is-head" data-t="plan.b.head"></li>
+            <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="plan.b.l1"></span></li>
+            <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="plan.b.l2"></span></li>
+            <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="plan.b.l3"></span></li>
+            <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="plan.b.l4"></span></li>
+          </ul>
+          <div class="plan__grow"></div>
+          <p class="plan__terms"><b data-t="plan.lock"></b><span data-t="plan.terms"></span></p>
+          <a class="btn btn--primary btn--block plan__cta" href="{{@stripe149}}" rel="noopener" data-plan="149" data-t="plan.b.cta"></a>
+          <a class="plan__talk" target="_blank" rel="noopener" data-ta="href:link.wa.plan149" data-t="plan.talk"></a>
+        </article>
+
+        <article class="plan" data-ta="aria-label:plan.c.name">
+          <h3 class="plan__name" data-t="plan.c.name"></h3>
+          <p class="plan__price"><b>$400</b><span data-t="per.mo"></span></p>
+          <p class="plan__for" data-t="plan.c.for"></p>
+          <ul class="plan__list">
+            <li class="is-head" data-t="plan.c.head"></li>
+            <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="plan.c.l1"></span></li>
+            <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="plan.c.l2"></span></li>
+          </ul>
+          <div class="plan__grow"></div>
+          <p class="plan__terms"><b data-t="plan.lock"></b><span data-t="plan.terms"></span></p>
+          <a class="btn btn--block plan__cta" href="{{@stripe400}}" rel="noopener" data-plan="400" data-t="plan.c.cta"></a>
+          <a class="plan__talk" target="_blank" rel="noopener" data-ta="href:link.wa.plan400" data-t="plan.talk"></a>
+        </article>
+      </div>
+      <p class="small plans__pay" data-t="plans.pay"></p>
+
+      <div class="once">
+        <div>
+          <h3 class="h3" data-t="once.h"></h3>
+          <p class="body once__p" data-t="once.p"></p>
+          <div class="once__prices"><div><b>$500</b><span data-t="once.a"></span></div><div><b>$1,000</b><span data-t="once.b"></span></div></div>
+        </div>
+        <a class="btn" target="_blank" rel="noopener" data-ta="href:link.wa.once"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-t="once.cta"></span></a>
+      </div>
+
+      <div class="market">
+        <div>
+          <h3 class="h3" data-t="market.h"></h3>
+          <p class="body sec__intro" data-t="market.p"></p>
+        </div>
+        <div>
+          <div class="market__table">
+            <div><span data-t="market.r1"></span><b data-t="market.r1v"></b></div>
+            <div><span data-t="market.r2"></span><b data-t="market.r2v"></b></div>
+            <div><span data-t="market.r3"></span><b data-t="market.r3v"></b></div>
+            <div class="is-us"><span data-t="market.r4"></span><b data-t="market.r4v"></b></div>
+            <div class="is-us"><span data-t="market.r5"></span><b data-t="market.r5v"></b></div>
+          </div>
+          <p class="small market__note" data-t="market.note"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Lifetime client promise -->
+<section class="sec" id="promise">
+  <div class="wrap">
+    <div class="sec__rule"></div>
+    <div class="sec__body">
+      <h2 class="h2 sec__head sec__head--wide" data-t="life.h2"></h2>
+      <p class="lede sec__intro" data-t="life.p"></p>
+
+      <div class="keep">
+        <div class="keep__pin">
+          <p class="keep__label" data-t="keep.label"></p>
+          <p class="keep__price"><b>$149</b><span data-t="per.mo"></span></p>
+          <p class="keep__also" data-t="keep.also"></p>
+        </div>
+        <ol class="keep__rows">
+          <li><h3 class="keep__when" data-t="keep.t1"></h3><p data-t="keep.p1"></p></li>
+          <li><h3 class="keep__when" data-t="keep.t2"></h3><p data-t="keep.p2"></p></li>
+          <li><h3 class="keep__when" data-t="keep.t3"></h3><p data-t="keep.p3"></p></li>
+          <li><h3 class="keep__when" data-t="keep.t4"></h3><p data-t="keep.p4"></p></li>
+          <li><h3 class="keep__when" data-t="keep.t5"></h3><p data-t="keep.p5"></p></li>
+          <li><h3 class="keep__when" data-t="keep.t6"></h3><p data-t="keep.p6"></p></li>
+          <li class="is-last"><h3 class="keep__when" data-t="keep.t7"></h3><p data-t="keep.p7"></p></li>
+        </ol>
+      </div>
+
+      <div class="life">
+        <dl class="promise">
+          <div><dt data-t="pr.1"></dt><dd data-t="pr.1p"></dd></div>
+          <div><dt data-t="pr.2"></dt><dd data-t="pr.2p"></dd></div>
+          <div><dt data-t="pr.3"></dt><dd data-t="pr.3p"></dd></div>
+          <div><dt data-t="pr.4"></dt><dd data-t="pr.4p"></dd></div>
+        </dl>
+        <div class="catch">
+          <h3 class="h3" data-t="catch.h"></h3>
+          <p class="body" data-t="catch.p"></p>
+          <a class="btn btn--block catch__cta" href="#plans" data-t="cta.plans"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. What you get -->
+<section class="sec" id="get">
+  <div class="wrap">
+    <div class="sec__rule"></div>
+    <div class="sec__body">
+      <h2 class="h2 sec__head sec__head--wide" data-t="get.h2"></h2>
+      <div class="get">
+        <div>
+          <p class="get__label" data-t="get.all"></p>
+          <ul class="get__list">
+            <li><b data-t="get.1"></b><span data-t="get.1p"></span></li>
+            <li><b data-t="get.2"></b><span data-t="get.2p"></span></li>
+            <li><b data-t="get.3"></b><span data-t="get.3p"></span></li>
+            <li><b data-t="get.4"></b><span data-t="get.4p"></span></li>
+            <li><b data-t="get.5"></b><span data-t="get.5p"></span></li>
+            <li><b data-t="get.6"></b><span data-t="get.6p"></span></li>
+            <li><b data-t="get.7"></b><span data-t="get.7p"></span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="get__label" data-t="get.ans"></p>
+          <div class="ans">
+            <div class="ans__head">
+              <h3 class="h3" data-t="ans.h"></h3>
+              <p class="body ans__p" data-t="ans.p"></p>
+            </div>
+            <div class="phone rv" role="img" data-ta="aria-label:ans.alt">
+              <div class="phone__screen" aria-hidden="true">
+                <div class="site call">
+                  <div class="call__top"><div class="call__who">DS Answering</div><div class="call__meta" data-t="call.meta"></div></div>
+                  <div class="call__log">
+                    <div class="call__b call__b--in" data-t="call.1"></div>
+                    <div class="call__b call__b--out" data-t="call.2"></div>
+                    <div class="call__b call__b--in" data-t="call.3"></div>
+                    <div class="call__b call__b--out" data-t="call.4"></div>
+                  </div>
+                  <div class="call__done"><b data-t="call.done"></b><span data-t="call.donep"></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="ans__copy">
+              <ul class="plan__list ans__list">
+                <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="plan.b.l1"></span></li>
+                <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="plan.b.l2"></span></li>
+                <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="plan.b.l3"></span></li>
+                <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-t="plan.b.l4"></span></li>
+              </ul>
+              <p class="small ans__note" data-t="ans.note"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Built for your business -->
+<section class="sec" id="built">
+  <div class="wrap">
+    <div class="sec__rule"></div>
+    <div class="sec__body">
+      <h2 class="h2 sec__head sec__head--wide" data-t="built.h2"></h2>
+      <p class="lede sec__intro" data-t="built.p"></p>
+
+      <div class="tabs" role="group" data-tabs="sites" data-ta="aria-label:built.tabs">
+        <button class="tab" type="button" aria-pressed="true" data-t="built.t1"></button>
+        <button class="tab" type="button" aria-pressed="false" data-t="built.t2"></button>
+        <button class="tab" type="button" aria-pressed="false" data-t="built.t3"></button>
+        <button class="tab" type="button" aria-pressed="false" data-t="built.t4"></button>
+        <button class="tab" type="button" aria-pressed="false" data-t="built.t5"></button>
+      </div>
+
+      <div class="shots" data-shots="sites" tabindex="0" data-ta="aria-label:built.tabs">
+        <figure class="shot">
+          <div class="phone" role="img" data-ta="aria-label:built.a1"><div class="phone__screen" aria-hidden="true">
+            <div class="site site--barber">
+              <div class="site__body">
+                <div class="site__bar"><span data-t="m.barber.name"></span><span class="site__menu"></span></div>
+                <div class="site__h" data-t="m.barber.h"></div>
+                <div class="site__sub" data-t="m.barber.sub"></div>
+                <div class="site__btn" data-t="m.barber.btn"></div>
+                <div class="site__list">
+                  <div class="site__row"><b data-t="m.barber.r1"></b><i></i><span>$30</span></div>
+                  <div class="site__row"><b data-t="m.barber.r2"></b><i></i><span>$45</span></div>
+                  <div class="site__row"><b data-t="m.barber.r3"></b><i></i><span>$20</span></div>
+                  <div class="site__row"><b data-t="m.barber.r4"></b><i></i><span>$35</span></div>
+                </div>
+                <div class="site__art"></div>
+              </div>
+              <div class="site__dock"><span data-t="m.call"></span><span>WhatsApp</span></div>
+            </div>
+          </div></div>
+          <figcaption data-t="built.t1"></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="phone" role="img" data-ta="aria-label:built.a2"><div class="phone__screen" aria-hidden="true">
+            <div class="site site--light site--spa">
+              <div class="site__body">
+                <div class="site__bar"><span data-t="m.spa.name"></span><span class="site__menu"></span></div>
+                <div class="site__art"></div>
+                <div class="site__h" data-t="m.spa.h"></div>
+                <div class="site__sub" data-t="m.spa.sub"></div>
+                <div class="site__btn" data-t="m.spa.btn"></div>
+                <div class="site__list">
+                  <div class="site__row"><b data-t="m.spa.r1"></b><i></i><small>60 min</small></div>
+                  <div class="site__row"><b data-t="m.spa.r2"></b><i></i><small>30 min</small></div>
+                  <div class="site__row"><b data-t="m.spa.r3"></b><i></i><small>45 min</small></div>
+                  <div class="site__row"><b data-t="m.spa.r4"></b><i></i><small>30 min</small></div>
+                </div>
+              </div>
+              <div class="site__dock"><span data-t="m.call"></span><span>WhatsApp</span></div>
+            </div>
+          </div></div>
+          <figcaption data-t="built.t2"></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="phone" role="img" data-ta="aria-label:built.a3"><div class="phone__screen" aria-hidden="true">
+            <div class="site site--gym">
+              <div class="site__body">
+                <div class="site__bar"><span data-t="m.gym.name"></span><span class="site__menu"></span></div>
+                <div class="site__h" data-t="m.gym.h"></div>
+                <div class="site__sub" data-t="m.gym.sub"></div>
+                <div class="site__list">
+                  <div class="site__row"><time>6:00 AM</time><b>HIIT</b><em data-t="m.gym.s12"></em></div>
+                  <div class="site__row"><time>7:30 AM</time><b data-t="m.gym.c2"></b><em class="is-full" data-t="m.gym.full"></em></div>
+                  <div class="site__row"><time>12:00 PM</time><b>Spin</b><em data-t="m.gym.s5"></em></div>
+                  <div class="site__row"><time>6:30 PM</time><b data-t="m.gym.c4"></b><em data-t="m.gym.s8"></em></div>
+                </div>
+                <div class="site__btn" data-t="m.gym.btn"></div>
+                <div class="site__tiles"><div><b>$15</b><span data-t="m.gym.p1"></span></div><div><b>$49</b><span data-t="m.gym.p2"></span></div></div>
+              </div>
+              <div class="site__dock"><span data-t="m.call"></span><span>WhatsApp</span></div>
+            </div>
+          </div></div>
+          <figcaption data-t="built.t3"></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="phone" role="img" data-ta="aria-label:built.a4"><div class="phone__screen" aria-hidden="true">
+            <div class="site site--light site--food">
+              <div class="site__body">
+                <div class="site__bar"><span data-t="m.food.name"></span></div>
+                <div><span class="site__open" data-t="m.food.open"></span></div>
+                <div class="site__pair"><div class="site__btn" data-t="m.food.b1"></div><div class="site__btn site__btn--ghost" data-t="m.food.b2"></div></div>
+                <div class="site__menuh" data-t="m.food.m1"></div>
+                <div class="site__list">
+                  <div class="site__row"><b>Croquetas de jamón</b><i></i><span>$7</span></div>
+                  <div class="site__row"><b>Tostones rellenos</b><i></i><span>$9</span></div>
+                </div>
+                <div class="site__menuh" data-t="m.food.m2"></div>
+                <div class="site__list">
+                  <div class="site__row"><b>Pan con lechón</b><i></i><span>$12</span></div>
+                  <div class="site__row"><b>Ropa vieja</b><i></i><span>$18</span></div>
+                  <div class="site__row"><b>Vaca frita</b><i></i><span>$19</span></div>
+                </div>
+                <div class="site__menuh" data-t="m.food.m3"></div>
+                <div class="site__list">
+                  <div class="site__row"><b>Flan de la casa</b><i></i><span>$6</span></div>
+                  <div class="site__row"><b>Cafecito</b><i></i><span>$2</span></div>
+                </div>
+              </div>
+              <div class="site__dock"><span data-t="m.call"></span><span>WhatsApp</span></div>
+            </div>
+          </div></div>
+          <figcaption data-t="built.t4"></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="phone" role="img" data-ta="aria-label:built.a5"><div class="phone__screen" aria-hidden="true">
+            <div class="site site--home">
+              <div class="site__body">
+                <div class="site__bar"><span data-t="m.home.name"></span><span class="site__menu"></span></div>
+                <div class="site__art"><svg viewBox="0 0 200 104"><path d="M6 96h188M22 96V44h76v52M98 96V26h70v70M34 96V70h18v26M62 56h24v18H62zM110 40h46v22h-46zM110 72h20v24M142 72h14v14h-14zM176 96c0-22 2-34 6-44M182 52c-8-4-14-2-18 4M182 52c-2-9-8-13-15-12M182 52c4-8 10-10 16-8M182 52c7-2 12 2 14 8"/></svg></div>
+                <div class="site__price">$685,000</div>
+                <div class="site__sub">Coral Gables, FL</div>
+                <div class="site__facts"><div><b>3</b><span data-t="m.home.f1"></span></div><div><b>2</b><span data-t="m.home.f2"></span></div><div><b>1,850</b><span data-t="m.home.f3"></span></div></div>
+                <div class="site__btn" data-t="m.home.btn"></div>
+                <div class="site__list">
+                  <div class="site__row"><b data-t="m.home.r1"></b><i></i><small data-t="m.home.r1v"></small></div>
+                  <div class="site__row"><b data-t="m.home.r2"></b><i></i><small>1962</small></div>
+                  <div class="site__row"><b data-t="m.home.r3"></b><i></i><small data-t="m.home.open"></small></div>
+                </div>
+              </div>
+              <div class="site__dock"><span data-t="m.call"></span><span>WhatsApp</span></div>
+            </div>
+          </div></div>
+          <figcaption data-t="built.t5"></figcaption>
+        </figure>
+      </div>
+      <p class="small sample" data-t="built.sample"></p>
+
+      <div class="apps">
+        <div>
+          <h3 class="h3" data-t="apps.h"></h3>
+          <p class="body sec__intro" data-t="apps.p"></p>
+          <p class="apps__cta"><a class="btn" target="_blank" rel="noopener" data-ta="href:link.wa.apps"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-t="apps.cta"></span></a></p>
+        </div>
+        <div class="shots" data-shots="apps" tabindex="0" data-ta="aria-label:apps.label">
+          <figure class="shot">
+            <div class="phone" role="img" data-ta="aria-label:apps.a1"><div class="phone__screen" aria-hidden="true">
+              <div class="site site--app">
+                <div class="site__bar"><span data-t="m.book.bar"></span><span class="site__sub" data-t="m.book.step"></span></div>
+                <div class="app__h" data-t="m.barber.r2"></div>
+                <div class="site__sub">45 min, $45</div>
+                <div class="app__days"><div><span data-t="m.d.thu"></span><b>17</b></div><div class="is-on"><span data-t="m.d.fri"></span><b>18</b></div><div><span data-t="m.d.sat"></span><b>19</b></div><div><span data-t="m.d.sun"></span><b>20</b></div><div><span data-t="m.d.mon"></span><b>21</b></div></div>
+                <div class="app__slots"><span class="is-off">9:00</span><span>9:45</span><span class="is-on">10:30</span><span>11:15</span><span class="is-off">12:00</span><span>1:30</span><span>2:15</span><span>3:00</span><span class="is-off">3:45</span></div>
+                <div class="site__label" data-t="m.book.with"></div>
+                <div class="app__slots app__slots--3"><span class="is-on">Marco</span><span>Luis</span><span data-t="m.book.any"></span></div>
+                <div class="app__sum"><div class="site__sub" data-t="m.book.sum"></div><div class="site__btn" data-t="m.book.btn"></div></div>
+              </div>
+            </div></div>
+            <figcaption data-t="apps.t1"></figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="phone" role="img" data-ta="aria-label:apps.a2"><div class="phone__screen" aria-hidden="true">
+              <div class="site site--light site--app">
+                <div class="site__bar"><span data-t="m.order.bar"></span><span class="site__sub" data-t="m.order.meta"></span></div>
+                <div class="site__list site__list--flush">
+                  <div class="site__row"><b><span class="app__qty">2</span>Pan con lechón</b><i></i><span>$24</span></div>
+                  <div class="site__row"><b><span class="app__qty">1</span>Croquetas de jamón</b><i></i><span>$7</span></div>
+                  <div class="site__row"><b><span class="app__qty">1</span>Ropa vieja</b><i></i><span>$18</span></div>
+                  <div class="site__row"><b><span class="app__qty">1</span>Flan de la casa</b><i></i><span>$6</span></div>
+                  <div class="site__row"><b><span class="app__qty">2</span>Cafecito</b><i></i><span>$4</span></div>
+                </div>
+                <div class="site__label" data-t="m.order.when"></div>
+                <div class="app__slots app__slots--3"><span class="is-on">6:30 PM</span><span>6:45 PM</span><span>7:00 PM</span></div>
+                <div class="app__sum"><div class="app__line"><span>Subtotal</span><span>$59.00</span></div><div class="app__line"><span data-t="m.order.tax"></span><span>$4.13</span></div><div class="app__total"><span>Total</span><span>$63.13</span></div><div class="site__btn" data-t="m.order.btn"></div></div>
+              </div>
+            </div></div>
+            <figcaption data-t="apps.t2"></figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="phone" role="img" data-ta="aria-label:apps.a3"><div class="phone__screen" aria-hidden="true">
+              <div class="site site--app">
+                <div class="site__bar"><span data-t="m.loyal.bar"></span><span class="site__menu"></span></div>
+                <div class="app__card">
+                  <div class="app__big">7<small data-t="m.loyal.of"></small></div>
+                  <div class="app__punch"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i><i></i><i></i></div>
+                </div>
+                <div class="app__h" data-t="m.loyal.h"></div>
+                <div class="site__sub" data-t="m.loyal.sub"></div>
+                <div class="site__list">
+                  <div class="site__row"><b data-t="m.loyal.r1"></b><i></i><small data-t="m.loyal.r1v"></small></div>
+                  <div class="site__row"><b data-t="m.loyal.r2"></b><i></i><small data-t="m.loyal.r2v"></small></div>
+                </div>
+                <div class="app__sum"><div class="site__btn" data-t="m.loyal.btn"></div></div>
+              </div>
+            </div></div>
+            <figcaption data-t="apps.t3"></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec__rule"></div>
+    <div class="faqs sec__body">
+      <div>
+        <h2 class="h2" data-t="faq.h2"></h2>
+        <p class="body sec__intro"><span data-t="faq.p"></span> <a class="link" target="_blank" rel="noopener" data-ta="href:link.wa.hello" data-t="faq.ask"></a></p>
+      </div>
+      <div class="faq">
+        <details><summary><span data-t="faq.q1"></span><i aria-hidden="true"></i></summary><div class="faq__a" data-t="faq.a1"></div></details>
+        <details><summary><span data-t="faq.q2"></span><i aria-hidden="true"></i></summary><div class="faq__a" data-t="faq.a2"></div></details>
+        <details><summary><span data-t="faq.q3"></span><i aria-hidden="true"></i></summary><div class="faq__a" data-t="faq.a3"></div></details>
+        <details><summary><span data-t="faq.q4"></span><i aria-hidden="true"></i></summary><div class="faq__a" data-t="faq.a4"></div></details>
+        <details><summary><span data-t="faq.q5"></span><i aria-hidden="true"></i></summary><div class="faq__a" data-t="faq.a5"></div></details>
+        <details><summary><span data-t="faq.q6"></span><i aria-hidden="true"></i></summary><div class="faq__a" data-t="faq.a6"></div></details>
+        <details><summary><span lang="es" data-t="faq.q7"></span><i aria-hidden="true"></i></summary><div class="faq__a" data-t="faq.a7"></div></details>
+        <details><summary><span data-t="faq.q8"></span><i aria-hidden="true"></i></summary><div class="faq__a" data-t="faq.a8"></div></details>
+        <details><summary><span data-t="faq.q9"></span><i aria-hidden="true"></i></summary><div class="faq__a" data-t="faq.a9"></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Final call -->
+<section class="end" id="start">
+  <div class="wrap">
+    <div class="sec__rule"></div>
+    <div class="sec__body">
+      <h2 class="h1 end__h" data-t="end.h2"></h2>
+      <p class="lede sec__intro" data-t="end.p"></p>
+      <div class="end__cta" id="end-cta">
+        <a class="btn btn--primary" href="{{@stripe149}}" rel="noopener" data-plan="149" data-t="plan.b.cta"></a>
+        <a class="btn" target="_blank" rel="noopener" data-ta="href:link.wa.hello"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-t="end.wa"></span></a>
+        <a class="btn" href="{{@tel}}"><svg aria-hidden="true"><use href="#i-tel"/></svg><span><span data-t="end.call"></span> {{@phone}}</span></a>
+      </div>
+      <p class="small end__num"><a class="link" href="#plans" data-t="end.all"></a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 10. Footer -->
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <svg class="logo logo--lg" role="img" data-ta="aria-label:brand.name"><use href="#ds-logo"/></svg>
+      <p class="foot__about" data-t="foot.about"></p>
+    </div>
+    <div>
+      <div class="foot__links">
+        <a href="#plans" data-t="nav.plans"></a>
+        <a href="#faq" data-t="nav.faq"></a>
+        <a target="_blank" rel="noopener" data-ta="href:link.wa.hello">WhatsApp</a>
+        <a href="{{@tel}}">{{@phone}}</a>
+        <a href="{{@otherHref}}" hreflang="{{@other}}" data-lang data-t="foot.lang"></a>
+      </div>
+      <p class="foot__legal">&copy; {{@year}} Joxel Business LLC d/b/a DS Marketing. <span data-t="foot.place"></span></p>
+    </div>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="btn" href="{{@tel}}"><svg aria-hidden="true"><use href="#i-tel"/></svg><span data-t="dock.call"></span></a>
+  <a class="btn" target="_blank" rel="noopener" data-ta="href:link.wa.hello"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+  <a class="btn btn--primary" href="#plans" data-t="dock.plans"></a>
+</div>
+
+<script type="application/json" id="i18n">{{@i18n}}</script>
+<script>
+{{@js}}
+</script>
+</body>
+</html>
